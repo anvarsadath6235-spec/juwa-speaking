@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { SiteContent } from "@/lib/contentStore";
 import AuthModal from "./AuthModal";
 import CourseShowcase from "./CourseShowcase";
 import HeroSection from "./HeroSection";
@@ -9,7 +10,11 @@ import Navbar, { type AuthMode, type DemoStudent } from "./Navbar";
 import ProgramsAndWhyUs from "./ProgramsAndWhyUs";
 import TestimonialsAndContact from "./TestimonialsAndContact";
 
-export default function JuwaAcademyApp() {
+interface JuwaAcademyAppProps {
+  siteContent: SiteContent;
+}
+
+export default function JuwaAcademyApp({ siteContent }: JuwaAcademyAppProps) {
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<AuthMode>("register");
   const [student, setStudent] = useState<DemoStudent | null>(null);
@@ -66,10 +71,16 @@ export default function JuwaAcademyApp() {
       )}
 
       <main className="flex-1">
-        <HeroSection onOpenAuth={handleOpenAuth} />
-        <CourseShowcase onOpenAuth={handleOpenAuth} />
+        <HeroSection hero={siteContent.hero} onOpenAuth={handleOpenAuth} />
+        <CourseShowcase
+          courses={siteContent.courses}
+          onOpenAuth={handleOpenAuth}
+        />
         <ProgramsAndWhyUs onOpenAuth={handleOpenAuth} />
-        <TestimonialsAndContact onOpenAuth={handleOpenAuth} />
+        <TestimonialsAndContact
+          contact={siteContent.contact}
+          onOpenAuth={handleOpenAuth}
+        />
       </main>
 
       <AuthModal

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   COURSE_CATEGORIES,
-  COURSES,
+  type Course,
   type CourseCategory,
 } from "@/data/academyData";
 import {
@@ -16,17 +16,21 @@ import {
 import type { AuthMode } from "./Navbar";
 
 interface CourseShowcaseProps {
+  courses: Course[];
   onOpenAuth: (mode: AuthMode) => void;
 }
 
-export default function CourseShowcase({ onOpenAuth }: CourseShowcaseProps) {
+export default function CourseShowcase({
+  courses,
+  onOpenAuth,
+}: CourseShowcaseProps) {
   const [activeCategory, setActiveCategory] = useState<CourseCategory>("All");
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
 
   const filteredCourses =
     activeCategory === "All"
-      ? COURSES
-      : COURSES.filter((course) => course.category === activeCategory);
+      ? courses
+      : courses.filter((course) => course.category === activeCategory);
 
   return (
     <section

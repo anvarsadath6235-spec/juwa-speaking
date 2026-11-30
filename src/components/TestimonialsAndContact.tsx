@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { TESTIMONIALS } from "@/data/academyData";
+import type { SiteContactContent } from "@/lib/contentStore";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -15,10 +17,12 @@ import {
 import type { AuthMode } from "./Navbar";
 
 interface TestimonialsAndContactProps {
+  contact: SiteContactContent;
   onOpenAuth: (mode: AuthMode) => void;
 }
 
 export default function TestimonialsAndContact({
+  contact,
   onOpenAuth,
 }: TestimonialsAndContactProps) {
   const [contactName, setContactName] = useState("");
@@ -176,7 +180,7 @@ export default function TestimonialsAndContact({
                     Admissions Email
                   </p>
                   <p className="text-sm font-semibold text-[#071326]">
-                    admissions@juwaspeaking.demo
+                    {contact.email}
                   </p>
                 </div>
               </div>
@@ -190,7 +194,7 @@ export default function TestimonialsAndContact({
                     Concierge Line
                   </p>
                   <p className="text-sm font-semibold text-[#071326]">
-                    +1 (555) 234-8910 · Mon–Fri, 9am–6pm EST
+                    {contact.phone}
                   </p>
                 </div>
               </div>
@@ -204,7 +208,7 @@ export default function TestimonialsAndContact({
                     Global Campus
                   </p>
                   <p className="text-sm font-semibold text-[#071326]">
-                    100% Live Online · Cohorts Across Americas, EMEA & APAC
+                    {contact.campusNote}
                   </p>
                 </div>
               </div>
@@ -415,7 +419,15 @@ export default function TestimonialsAndContact({
 
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row">
             <p>© 2026 JUWA SPEAKING. All rights reserved.</p>
-            <p>Front-end educational showcase demo · Sample data only</p>
+            <div className="flex items-center gap-4">
+              <p>Front-end educational showcase demo · Sample data only</p>
+              <Link
+                href="/admin/login"
+                className="text-slate-400 underline-offset-4 transition hover:text-[#E2C15A] hover:underline"
+              >
+                Admin Portal
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

@@ -1,3 +1,4 @@
+import type { SiteHeroContent } from "@/lib/contentStore";
 import {
   ArrowRightIcon,
   AwardIcon,
@@ -8,10 +9,11 @@ import {
 import type { AuthMode } from "./Navbar";
 
 interface HeroSectionProps {
+  hero: SiteHeroContent;
   onOpenAuth: (mode: AuthMode) => void;
 }
 
-export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
+export default function HeroSection({ hero, onOpenAuth }: HeroSectionProps) {
   return (
     <section className="relative overflow-hidden bg-[#071326] pb-20 pt-14 sm:pb-28 sm:pt-20">
       {/* Ambient luxury gold & navy radial glows */}
@@ -28,21 +30,18 @@ export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
         <div className="animate-fade-up lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/35 bg-[#0B1D3A]/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#E2C15A]">
             <SparklesIcon className="h-3.5 w-3.5" />
-            Online Public Speaking Academy
+            {hero.badge}
           </div>
 
           <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
-            Find Your Voice.{" "}
+            {hero.headlinePrimary}{" "}
             <span className="gold-gradient-text italic">
-              Master Your Speech.
+              {hero.headlineHighlight}
             </span>
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            JUWA SPEAKING trains executives, founders, and ambitious communicators
-            to command every room—from high-stakes boardrooms to global keynote
-            stages—through live small-cohort coaching and timeless rhetorical
-            craft.
+            {hero.subheadline}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -65,7 +64,7 @@ export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
           <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-8">
             <div>
               <p className="font-serif text-3xl font-semibold text-[#E2C15A] sm:text-4xl">
-                12,400+
+                {hero.graduatesCount}
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">
                 Global Graduates
@@ -73,7 +72,7 @@ export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
             </div>
             <div>
               <p className="font-serif text-3xl font-semibold text-white sm:text-4xl">
-                98%
+                {hero.confidenceLift}
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">
                 Confidence Lift
@@ -81,7 +80,7 @@ export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
             </div>
             <div>
               <p className="font-serif text-3xl font-semibold text-[#E2C15A] sm:text-4xl">
-                4.9 / 5
+                {hero.cohortRating}
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">
                 Cohort Rating
